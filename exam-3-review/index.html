@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam 3 Review Guide</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/* VOICE everyday study: calm and exact, like a good handout
+   IDEA the instructor's printed Exam 3 review sheet made workable: same order, same words, bold terms become cards to test yourself on
+   PICTURE the progress board: six topic tiles that fill as terms are known and checks answered
+   COLOUR the course's paper ground and ink, one colour per section, as in the class decks
+   TYPE Fraunces titles, Newsreader text, Barlow labels (the course set)
+   LAYOUT laptop: title band, board of six tiles across, sticky section bar, one reading column; phone: title, board 2 by 3, sections stacked */
+:root {
+  --paper: #F4EDE1; --panel: #FFFDF8; --ink: #1C2333; --soft: #565D6E; --line: #CFC4B0;
+  --terra: #A33C24; --teal: #22545C; --wine: #6E2335; --ochre: #85590A; --slate: #3D4A5C;
+  --good: #23613F; --goodbg: #E3EFE3; --no: #8E2B22; --nobg: #F7E4DE; --open: #F3E6C8;
+  --night: #182030; --bone: #F6EEDF; --on: #FFFDF8;
+  --display: Fraunces, Georgia, 'Times New Roman', serif;
+  --body: Newsreader, Georgia, 'Times New Roman', serif;
+  --label: Barlow, 'Segoe UI', system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #171B26; --panel: #202634; --ink: #EDE6D8; --soft: #ADB1BC; --line: #434B5D;
+  --terra: #EA8E72; --teal: #7FC0C9; --wine: #E093A4; --ochre: #E0B45C; --slate: #A9BAD2;
+  --good: #8FD0A6; --goodbg: #1D3328; --no: #F0A393; --nobg: #3B2320; --open: #362E1B; --night: #0F131C; --on: #171B26; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #171B26; --panel: #202634; --ink: #EDE6D8; --soft: #ADB1BC; --line: #434B5D;
+  --terra: #EA8E72; --teal: #7FC0C9; --wine: #E093A4; --ochre: #E0B45C; --slate: #A9BAD2;
+  --good: #8FD0A6; --goodbg: #1D3328; --no: #F0A393; --nobg: #3B2320; --open: #362E1B; --night: #0F131C; --on: #171B26; color-scheme: dark }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.1rem/1.55 var(--body); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+button, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
+.wrap { max-width: 60rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.lab { font: 600 .9rem/1.3 var(--label); }
+.cap { font: 500 .9rem/1.45 var(--label); color: var(--soft); }
+
+/* title band and progress board */
+.top { background: var(--night); color: var(--bone); padding-block: 2.2rem 2.4rem; }
+.top .wrap { display: grid; gap: 1.2rem; }
+.top h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: -.015em; }
+.top p { max-width: 42rem; }
+.top .cap { color: #CDBF9F; }
+.board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .6rem; margin-top: .4rem; }
+.tile { display: grid; gap: .35rem; align-content: start; background: #232C3F; border: 0; border-top: 4px solid var(--c); color: var(--bone); text-decoration: none; padding: .8rem .8rem .9rem; min-height: 9.5rem; }
+.tile:hover { background: #2B354B; }
+.tile .num { font: 600 2rem/1 var(--display); color: var(--c2); }
+.tile .nm { font: 600 .92rem/1.25 var(--label); }
+.tile .st { font: 500 .82rem/1.35 var(--label); color: #CDBF9F; margin-top: auto; }
+.meter { height: 6px; background: #3A445A; }
+.meter i { display: block; height: 100%; width: 0; background: var(--c2); transition: width .4s; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tile { background: #1A2130; } }
+:root[data-theme="dark"] .tile { background: #1A2130; }
+
+/* section bar */
+.bar { position: sticky; top: 0; z-index: 9; background: var(--paper); border-bottom: 1.5px solid var(--ink); }
+.bar ol { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scrollbar-width: none; }
+.bar a { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: .35rem; padding: .7rem .7rem; min-height: 44px; color: var(--soft); text-decoration: none; font: 600 .9rem/1.2 var(--label); border-bottom: 3px solid transparent; margin-bottom: -1.5px; white-space: nowrap; }
+.bar a b { font-family: var(--display); font-size: 1.05rem; color: var(--ink); }
+.bar a.now { color: var(--ink); border-bottom-color: var(--ochre); }
+@media (max-width: 52rem) { .bar a span { display: none; } }
+
+/* sections */
+.unit { padding-block: 3rem .5rem; display: grid; gap: 1.3rem; }
+.unit > * { min-width: 0; }
+.c1 { --c: var(--terra); } .c2 { --c: var(--wine); } .c3 { --c: var(--teal); } .c4 { --c: var(--ochre); } .c5 { --c: var(--slate); } .c6 { --c: var(--terra); } .c7 { --c: var(--teal); }
+.head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .2rem 1.1rem; align-items: end; border-bottom: 1.5px solid var(--ink); padding-bottom: .8rem; }
+.head .num { font: 600 clamp(2.6rem, 7vw, 3.6rem)/.9 var(--display); color: var(--c); grid-row: span 2; }
+.head h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.head .cap { grid-column: 2; }
+.tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
+.sub { font: 600 1.15rem/1.3 var(--display); color: var(--c); margin-top: .4rem; }
+.point { padding: .1rem 0 .1rem 1rem; border-left: 3px solid var(--line); }
+.list { display: grid; gap: .6rem; }
+
+/* term cards */
+.term { background: var(--panel); border: 1.5px solid var(--line); border-left: 5px solid var(--c); }
+.term.known { border-left-color: var(--good); }
+.term .tq { width: 100%; display: flex; gap: .8rem; justify-content: space-between; align-items: center; background: none; border: 0; padding: .85rem 1rem; text-align: left; min-height: 48px; }
+.term .tq strong { font: 600 1.12rem/1.3 var(--label); }
+.term .tq em { font: 500 .9rem/1.2 var(--label); color: var(--soft); font-style: normal; white-space: nowrap; }
+.term .tq .nt { font: 500 .9rem/1.3 var(--label); color: var(--soft); }
+.term .ta { padding: 0 1rem 1rem; display: grid; gap: .55rem; }
+.term .ta ul, .sa ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
+.mark { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+.btn { background: var(--paper); border: 1.5px solid var(--line); padding: .55rem .9rem; min-height: 44px; font: 600 .95rem/1.25 var(--label); }
+.btn:hover:not(:disabled) { border-color: var(--ink); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.main { background: var(--c); border-color: var(--c); color: var(--on); }
+.btn[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn.k[aria-pressed="true"] { background: var(--goodbg); border-color: var(--good); box-shadow: inset 0 0 0 1.5px var(--good); }
+
+/* workbench panels */
+.bench { background: var(--panel); border: 1.5px solid var(--ink); padding: 1.2rem 1.3rem 1.3rem; display: grid; gap: .9rem; }
+.bench > * { min-width: 0; }
+.bench .lab { color: var(--c); }
+.bench h3 { font-size: 1.35rem; }
+.card { border: 1.5px solid var(--ink); background: var(--paper); padding: 1.1rem 1.2rem; font-size: 1.2rem; min-height: 5.2rem; display: grid; align-items: center; }
+.count { font: 600 .95rem/1.3 var(--label); color: var(--soft); font-variant-numeric: tabular-nums; }
+.btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+.fb { padding: .75rem .95rem; background: var(--open); } .fb.right { background: var(--goodbg); } .fb.wrong { background: var(--nobg); } .fb:empty { display: none; }
+.fb b { font: 600 1rem/1.3 var(--label); }
+.q { display: grid; gap: .55rem; } .q + .q { border-top: 1px solid var(--line); padding-top: 1rem; }
+.q > p:first-child { font-weight: 600; }
+.opts { display: grid; gap: .45rem; }
+.opt { background: var(--paper); border: 1.5px solid var(--line); padding: .65rem .9rem; text-align: left; min-height: 44px; line-height: 1.35; }
+.opt:hover:not(:disabled) { border-color: var(--ink); }
+.opt.right { background: var(--goodbg); border-color: var(--good); box-shadow: inset 0 0 0 1.5px var(--good); }
+.opt.wrong { background: var(--nobg); border-color: var(--no); box-shadow: inset 0 0 0 1.5px var(--no); }
+textarea { width: 100%; min-height: 7rem; background: var(--paper); border: 1.5px solid var(--line); padding: .7rem .9rem; resize: vertical; font-size: 1.05rem; }
+label.w { font-weight: 600; display: grid; gap: .45rem; }
+.sa { display: grid; gap: .8rem; }
+.sa + .sa { border-top: 1.5px solid var(--line); padding-top: 1.2rem; }
+.chk { display: grid; gap: .35rem; background: var(--open); padding: .8rem 1rem; }
+.chk label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem; align-items: start; font-weight: 400; cursor: pointer; }
+.chk input { width: 1.25rem; height: 1.25rem; margin-top: .2rem; accent-color: var(--good); }
+.grp { font: 600 .85rem/1.3 var(--label); color: var(--soft); text-transform: uppercase; letter-spacing: .04em; margin-top: .35rem; }
+.cmp { background: var(--panel); border: 1.5px solid var(--line); border-left: 5px solid var(--c); }
+.cmp summary { cursor: pointer; padding: .85rem 1rem; min-height: 48px; font: 600 1.02rem/1.35 var(--label); }
+.cmp[open] summary { border-bottom: 1px solid var(--line); }
+.cmp table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.4; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
+.cmp thead th { font: 600 .9rem/1.3 var(--label); color: var(--c); }
+.cmp tbody th { font: 600 .9rem/1.35 var(--label); color: var(--soft); width: 22%; }
+.cmp tr:last-child > * { border-bottom: 0; }
+.cmp .foot { padding: .7rem 1rem .9rem; border-top: 1px solid var(--line); font-size: 1rem; }
+.dc { border-left: 3px solid var(--c); padding: .2rem 0 .2rem 1rem; display: grid; gap: .3rem; }
+.dc .lab { color: var(--c); }
+.dc ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; font-size: 1.02rem; }
+@media (max-width: 40rem) {
+  .cmp thead { display: none; }
+  .cmp table, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto; }
+  .cmp tbody tr { padding: .5rem 0; border-bottom: 1px solid var(--line); }
+  .cmp tbody th, .cmp td { border: 0; padding: .2rem 1rem; }
+  .cmp tbody th { width: auto; }
+  .cmp td::before { content: attr(data-h) ": "; font: 600 .88rem/1.3 var(--label); color: var(--c); }
+}
+.note { font-size: 1rem; color: var(--soft); border-left: 3px solid var(--line); padding-left: .9rem; }
+.flash { border: 1.5px solid var(--ink); background: var(--paper); min-height: 12rem; padding: 1.3rem 1.4rem; display: grid; gap: .7rem; align-content: center; }
+.flash .tn { font: 600 clamp(1.5rem, 4vw, 2rem)/1.15 var(--display); }
+.flash .td { display: grid; gap: .5rem; }
+.flash ul { margin: 0; padding-left: 1.2rem; }
+.done { font: 600 1rem/1.4 var(--label); }
+footer { margin-top: 3rem; border-top: 1.5px solid var(--ink); padding-block: 1.5rem 3rem; color: var(--soft); font-size: 1rem; }
+footer .wrap { display: grid; gap: .6rem; }
+@media (max-width: 60rem) { .board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile { min-height: 8.2rem; } .bench { padding: 1rem; } .term .tq em { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .meter i { transition: none; } }
+@media print { .top, .bar, .tools, .mark, .bench, .cmp, footer .btns { display: none; } .term .ta { display: grid !important; } body { background: #fff; color: #000; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="cap">CHP 2050 · Ethics</p>
+    <h1>Exam 3 Review Guide</h1>
+    <p>The review sheet, section by section. Test yourself on each bold term, sort the statements, try the quick checks, and practise the short answers. Your progress fills in below.</p>
+    <nav class="board" id="board" aria-label="Your progress by section"></nav>
+  </div>
+</header>
+<nav class="bar" aria-label="Sections"><div class="wrap"><ol id="bar"></ol></div></nav>
+<main class="wrap" id="main"></main>
+<section class="wrap unit c6" id="s6">
+  <div class="head"><span class="num">VI</span><h2>Short answers: be ready to discuss</h2><p class="cap">Aim for 1–3 clear sentences for each question, then check your answer against the review sheet’s points. The checklist puts the core points first.</p></div>
+  <div class="bench" id="sa"></div>
+</section>
+<section class="wrap unit c7" id="s7">
+  <div class="head"><span class="num">✓</span><h2>Term drill</h2><p class="cap">Every bold term from the review sheet. Terms you have not marked as known come first.</p></div>
+  <div class="bench">
+    <p class="count" id="dr-n" aria-live="polite"></p>
+    <div class="flash" id="dr-card" aria-live="polite"></div>
+    <div class="btns" id="dr-b"></div>
+  </div>
+  <div class="bench">
+    <p class="lab">Your progress</p>
+    <div id="prog" aria-live="polite"></div>
+    <div class="btns"><button class="btn main" id="copy">Copy my answers</button><button class="btn" id="reset">Clear my work</button></div>
+    <p class="fb" id="copyfb" aria-live="polite"></p>
+    <textarea id="copybox" aria-label="Your answers as text" hidden readonly></textarea>
+    <p class="cap">Your work is kept only in this browser on this device. Copy it out before you clear your history or change devices.</p>
+  </div>
+</section>
+<footer><div class="wrap">
+  <p>Built from the Exam 3 Review sheet for CHP 2050. Sources: Gilbert Meilaender, <em>Faith and Faithfulness</em>, ch. 4; Søren Kierkegaard, <em>Fear and Trembling</em>; Dietrich Bonhoeffer, <em>Ethics</em>; the course readings on divine command theory and medical futility. Scripture is from the World English Bible (public domain).</p>
+  <p>Prepared with AI assistance. The sorting items, quick-check questions, comparison tables and “don’t confuse” notes are practice material written for this guide, not questions from the exam.</p>
+</div></footer>
+
+<script>
+{
+'use strict';
+/* ---------- the review sheet ---------- */
+// item kinds: T term [id, name, note, definition html, sub html[]], P point [html, sub[]], H subheading
+const U = [
+ { n: 'I', cmp: [{"h": "Divine command theory, the Autonomy Thesis and the Alternate Dependency Account", "cols": ["Divine command theory", "Autonomy thesis", "Alternate dependency"], "rows": [["What makes an act good?", "God commands it.", "A standard independent of God.", "It reflects God’s unchanging nature, which is Goodness itself."], ["Could God command cruelty?", "Yes, and it would then be good.", "He would be wrong by the standard, so God answers to something else.", "No: it would contradict His own nature."], ["Which horn of the dilemma?", "The first: good because God commands it.", "The second: God commands it because it is good.", "Neither: a third answer."], ["Main objection", "Arbitrariness.", "It makes God responsible to another standard.", "It needs metaphysics; religions differ about God; how do we know God’s nature?"]]}],
+   dc: ["<b>Dependency Thesis</b> and <b>divine command theory</b> both make morality depend on God. Divine command theory roots it in God’s commands; the Alternate Dependency Account roots it in God’s nature.", "<b>Arbitrariness</b> is the charge against plain divine command theory, not against the Alternate Dependency Account."],
+   t: 'Divine Command Theory & the Euthyphro Problem', s: 'Divine command', c2: '#F0A58C',
+   items: [
+  ['T', 'dct', 'Divine Command Theory', '', 'An action is good because God commands it.'],
+  ['T', 'euth', 'Euthyphro Dilemma', '', 'Is something good (pious) because God commands it, or does God command it because it is good (pious)?'],
+  ['T', 'auto', 'Autonomy Thesis', '', 'Morality is independent (autonomous) of God.'],
+  ['T', 'dep', 'Dependency Thesis', '', 'Morality depends on God.'],
+  ['T', 'alt', 'Alternate (Classical) Dependency Account', '', '', ['Moral truths depend on God’s essential nature, not arbitrary commands.', 'God cannot command evil because doing so would contradict His unchanging nature, which is Goodness itself.']],
+  ['T', 'obj', 'Objections to the Alternate Dependency Account', '', '', ['It must extend beyond ethics into metaphysics. Some say a moral theory should not need this; others think it is required.', 'Different religions make different claims about God.', 'It raises the question of how humans know God’s nature.']]],
+   sort: { h: 'Which view is speaking?', cats: [['d', 'Divine command theory'], ['a', 'Autonomy thesis'], ['c', 'Alternate dependency']], items: [
+  ['Cruelty would be wrong even if there were no God.', 'a', 'Morality is independent of God.'],
+  ['Whatever God commands is right, simply because He commands it.', 'd', 'Good because commanded.'],
+  ['God could not command cruelty, because cruelty is contrary to His own goodness.', 'c', 'Morality rests on God’s unchanging nature.'],
+  ['God commands honesty because it is good by a standard He too must answer to.', 'a', 'That makes God responsible to another standard.'],
+  ['Had God commanded theft, theft would have been good.', 'd', 'This is the arbitrariness charge against plain divine command theory.'],
+  ['Goodness is neither a rule outside God nor a decree of His will: it is what God is.', 'c', 'God’s nature is Goodness itself.']] },
+   qs: [
+  ['Critics say the first horn of the Euthyphro dilemma (good because God commands it) makes morality…', ['arbitrary: God could have commanded cruelty, and it would have been good', 'relative to each culture', 'impossible for humans to know', 'a matter of what benefits society'], 0, 'If goodness is nothing but being commanded, nothing stops a different command.', ["", "Relativism ties morality to cultures. This horn ties it to God’s commands.", "The worry is not about knowing what God commands, but about what makes it good.", "That is a utilitarian idea. The dilemma is about God’s commands."]],
+  ['The second horn (God commands it because it is good) seems to lead to…', ['the Dependency Thesis', 'the Autonomy Thesis: goodness becomes a standard apart from God', 'divine command theory', 'moral relativism'], 1, 'If God looks to a standard of goodness, that standard seems independent of God.', ["The Dependency Thesis makes morality depend on God. This horn has God looking to a standard outside Himself.", "", "Divine command theory is the first horn: good because God commands it.", "The standard here is fixed and above God, not relative to cultures."]],
+  ['How does the Alternate Dependency Account answer the dilemma?', ['It admits God’s commands are arbitrary, but says we must obey them anyway', 'It grounds goodness in God’s unchanging nature, so God’s commands express what God is', 'It makes morality independent of God', 'It says the dilemma has no answer'], 1, 'Goodness is neither an outside standard nor an arbitrary decree. God cannot command evil without contradicting His own nature.', ["That is the very charge it was built to avoid.", "", "That is the Autonomy Thesis, which it rejects.", "It does answer it, with a third option: goodness is grounded in God’s nature."]],
+  ['Which of these is not one of the objections to the Alternate Dependency Account on the review sheet?', ['It has to go beyond ethics into metaphysics', 'Different religions make different claims about God', 'It raises the question of how we know God’s nature', 'It makes God’s commands arbitrary'], 3, 'Arbitrariness is the charge against plain divine command theory. The alternate account was built to avoid it.', ["That one is on the sheet: the account has to go beyond ethics into metaphysics.", "That one is on the sheet: different religions make different claims about God.", "That one is on the sheet: how do humans know God’s nature?", ""]]] },
+ { n: 'II', cmp: [{"h": "Grace as pardon and grace as power", "cols": ["Grace as pardon", "Grace as power"], "rows": [["What grace is", "God’s pardoning word: forgiveness and acceptance (a declaration).", "God’s Spirit at work in us (a transformation)."], ["What it changes", "Where we stand before God, completely and now.", "What we are, gradually."], ["The Christian life", "A constant return to the justifying word; progress is often hidden.", "A journey from sinner to saint, toward holiness."], ["Whose emphasis", "Luther.", "Augustine."], ["Yet he still needs", "Growth: the believer must be disciplined.", "Faith alone: we never see our life whole."], ["Commands", "May seem unneeded, and can sound like a vote of no confidence in the gift.", "Obvious room for them, but God may seem more a commander than a giver."], ["Danger if taken alone", "Little room for growth.", "Grace looks conditional (Nygren’s parable)."]], "foot": "Both are by grace alone. Meilaender: both are necessary, and the tension remains in this life."}],
+   dc: ["<b>Pardon</b> and <b>power</b> are not grace and works. Both are by grace alone; they differ in what grace does: one declares, the other transforms.", "<b>Furnish</b> and <b>Meilaender</b> both want gift and task together. Furnish unites them in the gift itself (the command is part of the gift); Meilaender says they are united only in God’s will and work."],
+   t: 'Meilaender: The Justified Sinner', s: 'Meilaender on grace', c2: '#E8A0B0', sub: '<em>Faith and Faithfulness</em>, chapter 4',
+   items: [
+  ['T', 'elder', 'Elder Brother', '', 'The moralist who is offended by forgiveness (Luke 15). Forgiveness is a love “beyond good and evil.”'],
+  ['T', 'power', 'Grace as Power', 'transformation of the person', 'God’s Spirit at work <em>in</em> us, carrying the believer on the long journey from sinner to saint (sanctification). It changes <b>what we are</b>, gradually. The Christian life is a journey toward holiness. This is Augustine’s emphasis.', ['<b>Taken alone, it makes grace look conditional.</b> In Nygren’s rewritten parable the son must earn his way home: once grace is had, you must use the power to earn salvation.', 'Yet Augustine needs faith alone: we never see our life whole, so we cannot judge how far along we are. The journey must be made by faith alone.']],
+  ['T', 'pardon', 'Grace as Pardon', 'declaration; the forensic side', 'God’s pardoning word: forgiveness and acceptance of the sinner, received by faith alone. It changes <b>where we stand</b> before God: Christ’s holiness is ours, completely and now. The Christian life is a constant return to that word, and progress is often hidden. This is Luther’s emphasis (though he has both).', ['<b>Taken alone, it leaves little room for growth,</b> and commands start to sound like a vote of no confidence in the gift.', 'Luther, <em>The Freedom of a Christian</em>: a Christian is a perfectly free lord of all, subject to none, and a perfectly dutiful servant of all, subject to all.', 'Yet Luther needs transforming power as well: the believer must still be disciplined and grow (what we call sanctification).']],
+  ['P', '<b>In short:</b> pardon is what God <em>says</em> about us; power is what God <em>does</em> in us. Both are necessary. No theory unites them without tension.'],
+  ['T', 'gift', 'Gift and Task', '', 'The tension between what God gives as a gift (the indicative) and what God asks of us as a task (the imperative). “If we live by the Spirit, let’s also walk by the Spirit” (Gal. 5:25).'],
+  ['T', 'furnish', 'Furnish’s juvenile court', 'Meilaender is against this', 'Furnish’s problem: if grace is pardon, why does Paul keep giving commands? And if grace is mainly a call to change, it starts to sound like a demand. Furnish says we need both: grace announces a new Lord (the gift), and living under that Lord brings tasks. So the imperative is part of the indicative, not separated from it as law and gospel may be.', ['<b>The analogy:</b> a juvenile pardoned in court is also really changed, because he is placed in a new relationship with others. Grace is mainly a declaration, but it announces a new master whose claim you now stand under and who has the right to command you: acquitted, and placed under new authority.', '<b>Meilaender’s objection:</b> Furnish unites gift and task by making the command part of the gift. Meilaender says they are united only in God’s will and work. Since we have not reached the goal, we still need grace as unconditional pardon and as transforming power, so the tension between gift and task cannot be resolved in this life.']],
+  ['T', 'trust', 'The love that flows from trust', '', 'Pardoned by God, Christians are free for others. We may do for a neighbor in need what Jesus tells us not to do for ourselves.']],
+   sort: { h: 'Pardon or power?', cats: [['p', 'Grace as pardon'], ['w', 'Grace as power']], items: [
+  ['God declares the sinner forgiven and accepted.', 'p', 'A word spoken over the sinner: the forensic side.'],
+  ['God’s Spirit carries the believer from sinner to saint.', 'w', 'The transformation of the person.'],
+  ['A Christian is a perfectly free lord of all, subject to none.', 'p', 'Luther, The Freedom of a Christian.'],
+  ['Augustine’s emphasis.', 'w', 'Though even Augustine needs faith alone for the journey.'],
+  ['Taken alone, it makes grace look conditional, as in Nygren’s retold parable.', 'w', 'Once grace is had, you must use it to earn your way home.'],
+  ['Luther’s emphasis, though he has both.', 'p', 'He still calls the believer to discipline and growth.']] },
+   qs: [
+  ['A churchgoer is angry that a man who wasted his inheritance is welcomed home with a feast. In Meilaender’s reading of Luke 15, the churchgoer is like…', ['the younger son', 'the father', 'the elder brother: the moralist offended by forgiveness', 'the hired servants'], 2, 'Forgiveness is a love “beyond good and evil,” and that offends the moralist.', ["The younger son is the one welcomed home.", "The father is the one who forgives.", "", "The servants only carry out the feast. The one offended is the older son."]],
+  ['Why does Meilaender say we cannot keep only one picture of grace?', ['Because Luther and Augustine disagreed about everything', 'Because each needs the other: Augustine still needed faith alone, and Luther still needed growth', 'Because Paul never speaks of pardon', 'Because power makes grace unconditional'], 1, 'Both are necessary, and no theory unites them without tension.', ["They are not opposites. Each stressed one side and still needed the other.", "", "Meilaender’s point is not about Paul’s vocabulary. It is that each picture needs the other.", "It is the reverse: power taken alone makes grace look conditional."]],
+  ['In Furnish’s juvenile-court picture, the boy who is pardoned…', ['goes home with no new obligations', 'is acquitted and also placed under a new authority who may command him', 'must earn his pardon by good behaviour', 'is found innocent of the charge'], 1, 'For Furnish the command is part of the gift: a new Lord is announced. Meilaender disagrees.', ["For Furnish the pardon announces a new Lord, who may command him.", "", "That would make the pardon conditional, which is not Furnish’s point.", "A pardon assumes he did wrong. The point is what comes with the pardon."]],
+  ['For Meilaender, where are gift and task finally united?', ['In Furnish’s account of the indicative', 'In the believer’s moral progress', 'Only in God’s will and work; in this life the tension remains', 'In the law'], 2, 'Since we have not reached the goal, we still need grace both as pardon and as power.', ["That is Furnish’s answer, and Meilaender rejects it.", "We have not reached the goal, so our progress cannot unite them.", "", "Meilaender looks to God’s will and work, not to the law."]]] },
+ { n: 'III', cmp: [{"h": "The tragic hero and Abraham", "cols": ["Tragic hero", "Abraham"], "rows": [["Example", "Agamemnon gives up his daughter so the fleet can sail.", "Abraham is told to sacrifice Isaac."], ["For or against the universal?", "For it: a higher moral law.", "Against it: he moves outside the moral law."], ["The move", "Lateral, within the ethical: one duty for a higher duty.", "Out of the ethical: a teleological suspension."], ["Where the higher purpose lies", "Inside the ethical (the nation).", "Wholly outside the ethical: God."], ["Can he explain himself?", "Yes, and everyone can weep with him.", "No: the universal can only call his act murder."]]}],
+   dc: ["The tragic hero and Abraham both give up a child. The difference is not how much they suffer but what the sacrifice serves: the universal, or God beyond it.", "<b>Infinite resignation</b> is not yet faith. Resignation gives Isaac up; faith gives him up and believes he will receive him back."],
+   t: 'Hegel, Kierkegaard, and Faith', s: 'Hegel and Kierkegaard', c2: '#8FCBD3',
+   items: [
+  ['H', 'Hegel'],
+  ['P', 'The ethical is the universal is the rational. This brings ethics and universal principles down to society and politics.'],
+  ['P', 'Abraham appears as a criminal or <b>tragic hero</b> because he violates the universal.'],
+  ['H', 'Kierkegaard'],
+  ['T', 'ethical', 'Ethical', 'Kierkegaard', 'The universal moral law.'],
+  ['T', 'kfaith', 'Faith', 'Kierkegaard', 'A paradoxical, individual relation to God, not universal or rational.'],
+  ['T', 'tse', 'Teleological Suspension of the Ethical', '', 'God can command something that suspends the universal ethical duty for a higher divine purpose. The higher divine purpose lies wholly outside the ethical.'],
+  ['T', 'avth', 'Abraham vs. Tragic Hero', '', 'The tragic hero sacrifices for the universal, a higher moral law: he makes a lateral move. Abraham sacrifices against the universal: he moves outside the moral law.'],
+  ['T', 'resig', 'Infinite Resignation', '', 'Giving up what you love most and accepting the loss (what Abraham does before sacrificing Isaac); the last stage before faith.', ['Faith is the second movement: giving Isaac up and believing you will keep him, “by virtue of the absurd” (Heb. 11:19).']],
+  ['T', 'speak', 'Why Abraham cannot speak', '', 'To explain himself is to appeal to the universal, and the universal can only call his act murder.']],
+   sort: { h: 'Tragic hero or Abraham?', cats: [['h', 'Tragic hero'], ['a', 'Abraham']], items: [
+  ['He sacrifices his daughter so that the fleet can sail.', 'h', 'Agamemnon gives up one duty for a higher duty to the nation.'],
+  ['He can explain himself, and everyone can weep with him.', 'h', 'His higher duty is universal, so it can be spoken.'],
+  ['He moves outside the moral law altogether.', 'a', 'He sacrifices against the universal, not for it.'],
+  ['Judged by the universal, his act can only be called murder.', 'a', 'That is why he cannot speak.'],
+  ['He makes a lateral move within the ethical.', 'h', 'One ethical duty for a higher ethical duty.'],
+  ['He gives up what he loves and believes, by virtue of the absurd, that he will keep it.', 'a', 'Resignation, then faith: the double movement.']] },
+   qs: [
+  ['Hegel’s formula “the ethical is the universal is the rational” means that…', ['each person decides what is right for himself', 'what is right can be stated for all, and it is lived out in society and politics', 'faith stands higher than ethics', 'ethics depends on God’s commands'], 1, 'Hegel brings ethics and universal principles down to society and politics.', ["Hegel’s universal holds for everyone, not for each person separately.", "", "That is Kierkegaard’s claim about faith, not Hegel’s.", "Hegel grounds ethics in the universal and rational, not in divine commands."]],
+  ['In the teleological suspension of the ethical, where does the higher purpose (telos) lie?', ['Inside the ethical, as a higher moral duty', 'In the good of the nation', 'Wholly outside the ethical', 'In Abraham’s own happiness'], 2, 'That is what separates Abraham from the tragic hero, whose higher purpose is still ethical.', ["A higher moral duty would make Abraham a tragic hero.", "A duty to the nation is Agamemnon’s, still inside the ethical.", "", "Abraham gains nothing for himself. The higher purpose is God’s."]],
+  ['After infinite resignation, what does the second movement, faith, add?', ['Accepting the loss calmly', 'Believing, by virtue of the absurd, that he will keep Isaac', 'Explaining his act to Sarah', 'Returning to the universal'], 1, 'Resignation gives Isaac up. Faith gives him up and believes he will receive him back (Heb. 11:19).', ["That is infinite resignation itself, the first movement.", "", "Abraham cannot explain himself: the universal would call it murder.", "Faith does not return to the universal. It stands outside it."]],
+  ['A student writes: “Abraham is admirable because he put a higher duty to his people above his love for his son.” What has she missed?', ['Nothing: that is Kierkegaard’s point', 'She has described a tragic hero; Abraham serves no duty the universal recognizes', 'Abraham did not love Isaac', 'Abraham was acting as a king'], 1, 'Sacrifice for the people is Agamemnon’s lateral move. Abraham acts against the universal.', ["Kierkegaard’s point is the opposite: Abraham is not a tragic hero.", "", "Abraham loved Isaac. That is what makes the trial so terrible.", "Agamemnon is the king. Abraham acts as a single individual before God."]]] },
+ { n: 'IV', cmp: [{"h": "Radicalism, compromise and Bonhoeffer’s way", "cols": ["Radicalism", "Compromise", "Bonhoeffer’s way"], "rows": [["Holds on to", "Only the ultimate.", "Only the penultimate.", "Both, united in Christ."], ["Throws away", "Creation and the penultimate.", "Justification, the ultimate.", "Nothing."], ["This world", "Can be ignored, or judged as already lost.", "Can be left as it is.", "Is served (feed the hungry) to prepare the way for grace."]]}],
+   dc: ["The penultimate does <b>not</b> determine the ultimate. It prepares for and follows justification, but it never earns it.", "Two kinds of <b>faith</b>: for Kierkegaard, a paradoxical, individual relation to God; for Bonhoeffer, liberation from the self."],
+   t: 'Bonhoeffer: Ethics, Penultimate, and Ultimate', s: 'Bonhoeffer', c2: '#E5BD6A',
+   items: [
+  ['P', 'Ethics is becoming a new human in Christ, not rule-following.'],
+  ['T', 'ult', 'Ultimate', '', 'God’s final word: justifying grace, mercy, obedience.'],
+  ['T', 'pen', 'Penultimate', '', 'Everything that prepares for or follows justification (teaching, formation, ethics in daily life).'],
+  ['T', 'unite', 'Christ unites the ultimate and penultimate', '', 'They cannot be separated.'],
+  ['T', 'rad', 'Radicalism', '', 'Dangerous because it rejects creation and the penultimate.'],
+  ['T', 'comp', 'Compromise', '', 'Dangerous because it ignores justification.'],
+  ['T', 'bfaith', 'Faith', 'Bonhoeffer', 'Liberation from the self.'],
+  ['T', 'just', 'Justification', '', 'Declaring the sinner righteous by God’s act.'],
+  ['P', 'The main categories of the penultimate are being human and being good.'],
+  ['T', 'human', 'Being human', '', 'Ordinary, created human life: a body that is fed and clothed, freedom, family and community, being treated as a person and not as a means. Anyone can feed the poor and shelter the homeless.'],
+  ['T', 'good', 'Being good', '', 'The ordinary moral life in a fallen world (justice, order, honesty, discipline, decency): the kind of uprightness people can have apart from faith.']],
+   sort: { h: 'Radicalism, compromise, or Bonhoeffer’s way?', cats: [['r', 'Radicalism'], ['c', 'Compromise'], ['b', 'Bonhoeffer’s way']], items: [
+  ['Only the last word matters, so this world and its ordinary goods can be ignored.', 'r', 'It rejects creation and the penultimate.'],
+  ['God forgives anyway, so there is no point asking anything new of how we live.', 'c', 'It leaves the world untouched and ignores justification.'],
+  ['Feeding the hungry prepares the way for the word of grace, without replacing it.', 'b', 'The penultimate serves the ultimate.'],
+  ['It judges the world harshly, as if creation were already lost.', 'r', 'Radicalism hates creation.'],
+  ['It lets the world’s ways stand as they are and leaves justification out.', 'c', 'Compromise hates the ultimate.'],
+  ['It holds the last word and the things before the last together in Christ.', 'b', 'Christ unites the ultimate and the penultimate.']] },
+   qs: [
+  ['Giving bread to a hungry person belongs, in Bonhoeffer’s terms, to…', ['the ultimate', 'the penultimate: being human', 'compromise', 'justification'], 1, 'Feeding the hungry is ordinary created life. Anyone can do it, and it prepares the way.', ["The ultimate is God’s final word of justifying grace. Bread belongs to the things before the last.", "", "Compromise is an error, not a name for good deeds.", "Justification is God’s act. Feeding the hungry is a human act that prepares the way."]],
+  ['“Being good,” as a category of the penultimate, means…', ['perfect obedience that earns justification', 'the ordinary uprightness of life in a fallen world, which people can have apart from faith', 'following church law', 'being declared righteous'], 1, 'Justice, order, honesty, discipline, decency.', ["Nothing in the penultimate earns justification.", "", "Being good is broader than church law: justice, order, honesty, discipline, decency.", "Being declared righteous is justification, the ultimate."]],
+  ['Why may the penultimate not be thrown away?', ['Because it determines the ultimate', 'Because Christ unites it with the ultimate; it prepares for and follows justification', 'Because the ultimate is not real', 'Because rules matter more than grace'], 1, 'The penultimate does not determine the ultimate, but the two cannot be separated.', ["The penultimate does not determine the ultimate.", "", "For Bonhoeffer the ultimate is God’s final word, and wholly real.", "Rules are not the point: ethics is becoming a new human in Christ."]]] },
+ { n: 'V', cmp: [{"h": "The three kinds of futility", "cols": ["Physiological", "Quantitative", "Qualitative"], "rows": [["The question", "Can it produce the bodily effect at all?", "How often does it work?", "Does the bodily effect benefit the patient?"], ["Futile when", "It cannot.", "It almost never does (useless in the last 100 cases).", "It works on the body but brings no benefit."], ["Kind of judgment", "A medical fact.", "A matter of odds.", "A value judgment: the most value-laden sense."]]}, {"h": "Ordinary and extraordinary means", "cols": ["Ordinary means", "Extraordinary means"], "rows": [["Benefit and burden", "Reasonable hope of benefit, without excessive burden.", "No reasonable hope of benefit, or excessive burden (pain, dread, cost, isolation)."], ["Duty", "Obligatory.", "May be refused or stopped."], ["Is this treatment worth undergoing?", "Yes.", "No."]], "foot": "Either way, judge the treatment, not the life: we may choose a shorter life, never death."}],
+   dc: ["<b>Quantitative</b> futility doesn’t mean the treatment can’t work; it means it almost never does. “Can’t work at all” is <b>physiological</b>.", "<b>Ordinary</b> and <b>extraordinary</b> are not about whether a treatment is common, new or high-tech. They are about benefit and burden for this patient."],
+   t: 'Medical Futility', s: 'Medical futility', c2: '#B5C4DA',
+   items: [
+  ['T', 'phys', 'Physiological Futility', '', 'The treatment cannot produce the bodily effect at all.'],
+  ['T', 'quant', 'Quantitative Futility', '', 'It almost never works (useless in the last 100 cases).'],
+  ['T', 'qual', 'Qualitative Futility', '', 'It works on the body but brings no benefit to the patient (for example, it only preserves permanent unconsciousness). The most value-laden sense.'],
+  ['P', 'No treatment is futile in itself; it is futile for a goal (cure, longer life, restored function, comfort).'],
+  ['T', 'refuse', 'Right to refuse vs. right to demand', '', 'The right to refuse treatment is settled; a right to demand a treatment is contested.'],
+  ['T', 'means', 'Ordinary vs. Extraordinary Means', '', '', ['<b>Ordinary:</b> reasonable hope of benefit without excessive burden. Obligatory.', '<b>Extraordinary:</b> no reasonable hope of benefit, or excessive burden (pain, dread, cost, isolation). May be refused or stopped.']],
+  ['T', 'three', 'Three distinctions', '', 'Killing / letting die; withholding / withdrawing (widely held to be morally the same); intending / foreseeing.'],
+  ['T', 'dde', 'Double Effect', '', 'An earlier death may be accepted as a foreseen, unintended side effect of relieving pain, but never as the means or the aim.'],
+  ['T', 'errors', 'Two errors: vitalism and abandonment', '', 'Vitalism is life at any cost; abandonment is aiming at death. “Always to care, never to kill.”'],
+  ['T', 'judge', 'Meilaender: judge the treatment, not the life', '', 'We may choose a life that is shorter; we may not choose death.']],
+   sort: { h: 'Which kind of futility?', cats: [['ph', 'Physiological'], ['qn', 'Quantitative'], ['ql', 'Qualitative']], items: [
+  ['Dialysis that keeps the blood clean, though the patient will never wake.', 'ql', 'The body responds; whether that is a benefit is a value judgment.'],
+  ['The antibiotics for a cold caused by a virus do not work.', 'ph', 'The treatment cannot produce the bodily effect.'],
+  ['Another round of a drug that helps about one patient in several hundred at this stage.', 'qn', 'The chance is so small that it counts as almost never.'],
+  ['Tube feeding for a patient whose gut can no longer absorb any nutrition.', 'ph', 'The bodily effect cannot happen.'],
+  ['A ventilator that keeps the body of a permanently unconscious patient alive.', 'ql', 'It works on the body but brings the patient no benefit.'],
+  ['A procedure that has failed in every one of the last hundred patients like this one.', 'qn', 'It almost never works.']] },
+   qs: [
+  ['Mrs. K’s chemotherapy might add a few weeks, but it brings constant nausea and keeps her in the hospital, away from her family. Meilaender would have her ask…', ['Is my life still worth living?', 'Is this treatment worth undergoing?', 'Which choice costs least?', 'What does the doctor prefer?'], 1, 'Judge the treatment, not the life. If its burden is excessive, it is extraordinary and may be refused.', ["That judges the life, which Meilaender rules out.", "", "Cost can be part of a burden, but the question is whether the treatment as a whole is worth undergoing.", "The doctor’s view matters, but the question is whether this treatment is worth undergoing."]],
+  ['Which plan would double effect forbid?', ['Raising morphine to control pain, knowing it may shorten life', 'Stopping a ventilator that offers no reasonable hope of benefit', 'Choosing a dose because it will make the patient die sooner and so end the suffering', 'Keeping the patient comfortable while death comes'], 2, 'There the death is the means and the aim, not a foreseen side effect.', ["Allowed: the aim is pain relief, and an earlier death is foreseen, not intended.", "Allowed: stopping extraordinary means is not aiming at death.", "", "Allowed: always to care, never to kill."]],
+  ['A family insists that “everything be done” for as long as the heart can be made to beat. Which error is that closest to?', ['Abandonment', 'Vitalism: life at any cost', 'Compromise', 'Quantitative futility'], 1, 'The opposite error, abandonment, aims at death. The Christian view: always to care, never to kill.', ["Abandonment aims at death. This family wants the opposite.", "", "Compromise is Bonhoeffer’s term, not an error in medical care.", "Quantitative futility describes a treatment, not a family’s demand."]],
+  ['“No treatment is futile in itself.” Why?', ['Every treatment sometimes works', 'Futility is always relative to a goal: cure, longer life, restored function or comfort', 'Doctors cannot predict outcomes', 'Patients may always demand treatment'], 1, 'A ventilator may be futile for cure and still serve comfort, or the other way round.', ["Not so: some treatments cannot work at all (physiological futility).", "", "Uncertainty is real, but the point is that futility depends on the goal.", "A right to demand a treatment is contested, not settled."]]] }];
+
+const SA = [
+ ['Explain the teleological suspension of the ethical from Kierkegaard.', ['Says what the ethical is: the universal moral law.', 'Says that God can command something that suspends the universal ethical duty.', 'Says the suspension serves a higher divine purpose (the telos).', 'Notes that this purpose lies wholly outside the ethical.', 'Uses Abraham and Isaac as the example.'], '', [1, 2, 3]],
+ ['What’s the difference between a tragic hero and Abraham?', ['The tragic hero sacrifices for the universal, a higher moral law.', 'The tragic hero’s is a lateral move inside the ethical (name one, such as Agamemnon).', 'Abraham sacrifices against the universal and moves outside the moral law.', 'Abraham cannot speak: the universal can only call his act murder.'], '', [0, 2]],
+ ['What is the difference between grace as pardon and grace as power? How does Meilaender utilize the difference?', ['Pardon: God’s word of forgiveness and acceptance; it changes where we stand before God (Luther’s emphasis).', 'Power: God’s Spirit transforming the believer from sinner to saint; it changes what we are (Augustine’s emphasis).', 'Each needs the other: Augustine still needs faith alone; Luther still needs growth.', 'Power alone makes grace look conditional (Nygren’s parable).', 'Meilaender uses the difference to describe the Christian life as gift and task: since we have not reached the goal, we need grace both as pardon and as power.', 'Against Furnish: gift and task are united only in God’s will and work, not by making the command part of the gift, so the tension remains in this life.'], '', [0, 1, 4]],
+ ['How do ordinary and extraordinary means tie into Meilaender’s idea that one should “judge the treatment, not the life”?', ['Not the life: never ask whether the patient’s life is worth living.', 'Judge the treatment: ask whether this treatment is worth undergoing.', 'Ordinary means: reasonable hope of benefit without excessive burden, and obligatory.', 'Extraordinary means: no reasonable hope of benefit, or excessive burden, and may be refused or stopped.', 'The tie: the means categories answer the treatment question. A treatment that is useless or excessively burdensome is extraordinary, so it may be refused.', 'We may choose a shorter life, never death.'],
+  'This is Meilaender’s test for when it is right to stop treating someone. He rules out the question “Is this patient’s life worth living?” That asks about the person, and the person always has value. We should not judge a life too disabled, too diminished or too poor in quality to be worth keeping; Meilaender says nobody is in a position to make that decision. Instead he asks, “Is this treatment worth undergoing?” Then we can say that the treatment is useless or excessively burdensome, which ties into ordinary and extraordinary means.', [0, 1, 4]]];
+
+/* ---------- state ---------- */
+const KEY = 'exam3-review-guide-1';
+const S = { known: {}, q: {}, sort: {}, ans: {}, chk: {} };
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) for (const k in S) if (o[k] && typeof o[k] === 'object') S[k] = o[k]; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; if (tag === 'button') n.type = 'button'; return n; };
+const say = (node, kind, head, text) => { node.className = 'fb' + (kind ? ' ' + kind : ''); node.textContent = ''; if (head) node.appendChild(el('b', '', head + ' ')); node.appendChild(document.createTextNode(text)); };
+const TERMS = [];
+U.forEach((u, ui) => u.items.forEach(it => { if (it[0] === 'T') TERMS.push({ ui, id: it[1], name: it[2], note: it[3], def: it[4], sub: it[5] || [] }); }));
+const termsOf = ui => TERMS.filter(t => t.ui === ui);
+const defHTML = t => (t.def ? '<p>' + t.def + '</p>' : '') + (t.sub.length ? '<ul>' + t.sub.map(s => '<li>' + s + '</li>').join('') + '</ul>' : '');
+
+/* ---------- sections I to V ---------- */
+const main = $('main');
+const cards = {};
+function markBtns(t, host) {
+  host.textContent = '';
+  const k = el('button', 'btn k', 'I knew it'), r = el('button', 'btn', 'Review again');
+  const set = v => { S.known[t.id] = v; save(); paintTerm(t.id); drawAll(); };
+  k.onclick = () => set(true); r.onclick = () => set(false);
+  host.append(k, r);
+  return [k, r];
+}
+function paintTerm(id) {
+  const c = cards[id]; if (!c) return;
+  const v = S.known[id];
+  c.box.classList.toggle('known', v === true);
+  c.tag.textContent = v === true ? 'Known' : v === false ? 'Review again' : 'Show';
+  c.mk[0].setAttribute('aria-pressed', v === true ? 'true' : 'false'); c.mk[1].setAttribute('aria-pressed', v === false ? 'true' : 'false');
+}
+U.forEach((u, ui) => {
+  const sec = el('section', 'unit c' + (ui + 1)); sec.id = 's' + (ui + 1);
+  sec.innerHTML = '<div class="head"><span class="num">' + u.n + '</span><h2>' + u.t + '</h2><p class="cap">' + (u.sub ? u.sub + ' · ' : '') + termsOf(ui).length + ' terms to define</p></div>';
+  const tools = el('div', 'tools'); tools.appendChild(el('p', 'cap', 'Say each definition to yourself, then open the card to check.'));
+  const all = el('button', 'btn', 'Show all definitions'); all.setAttribute('aria-pressed', 'false'); tools.appendChild(all); sec.appendChild(tools);
+  const list = el('div', 'list'); sec.appendChild(list);
+  const mine = [];
+  u.items.forEach(it => {
+    if (it[0] === 'H') { list.appendChild(el('h3', 'sub', it[1])); return; }
+    if (it[0] === 'P') { const p = el('p', 'point'); p.innerHTML = it[1]; list.appendChild(p); return; }
+    const t = TERMS.find(x => x.id === it[1]);
+    const box = el('div', 'term'), q = el('button', 'tq'), a = el('div', 'ta'), mk = el('div', 'mark');
+    const name = el('span'); name.appendChild(el('strong', '', t.name)); if (t.note) { name.appendChild(document.createTextNode(' ')); name.appendChild(el('span', 'nt', '(' + t.note + ')')); }
+    const tag = el('em');
+    q.append(name, tag); q.setAttribute('aria-expanded', 'false');
+    a.hidden = true; a.innerHTML = defHTML(t); a.appendChild(mk);
+    const open = v => { a.hidden = !v; q.setAttribute('aria-expanded', v ? 'true' : 'false'); };
+    q.onclick = () => open(a.hidden);
+    box.append(q, a); list.appendChild(box);
+    cards[t.id] = { box, tag, open, mk: markBtns(t, mk) }; mine.push(t.id); paintTerm(t.id);
+  });
+  (u.cmp || []).forEach(c => {
+    const d = el('details', 'cmp'), sm = el('summary', '', 'Compare side by side: ' + c.h), tb = el('table'), hr = el('tr');
+    hr.appendChild(el('th')); c.cols.forEach(h => { const th = el('th', '', h); th.scope = 'col'; hr.appendChild(th); });
+    const th0 = el('thead'); th0.appendChild(hr); const tbd = el('tbody'); tb.append(th0, tbd);
+    c.rows.forEach(r => { const tr = el('tr'), rh = el('th', '', r[0]); rh.scope = 'row'; tr.appendChild(rh);
+      r.slice(1).forEach((v, k) => { const td = el('td', '', v); td.dataset.h = c.cols[k]; tr.appendChild(td); }); tbd.appendChild(tr); });
+    d.append(sm, tb); if (c.foot) d.appendChild(el('p', 'foot', c.foot)); sec.appendChild(d);
+  });
+  if (u.dc) { const b = el('div', 'dc'); b.appendChild(el('p', 'lab', 'Don’t confuse')); const ul = el('ul');
+    u.dc.forEach(x => { const li = el('li'); li.innerHTML = x; ul.appendChild(li); }); b.appendChild(ul); sec.appendChild(b); }
+  all.onclick = () => { const on = all.getAttribute('aria-pressed') !== 'true'; all.setAttribute('aria-pressed', on ? 'true' : 'false'); all.textContent = on ? 'Hide all definitions' : 'Show all definitions'; mine.forEach(id => cards[id].open(on)); };
+  const sb = el('div', 'bench'); sb.innerHTML = '<p class="lab">Sort it</p><h3>' + u.sort.h + '</h3>'; const sh = el('div'); sb.appendChild(sh); sec.appendChild(sb); sorter(sh, ui, u.sort);
+  const qb = el('div', 'bench'); qb.innerHTML = '<p class="lab">Quick check</p>'; sec.appendChild(qb); quiz(qb, ui, u.qs);
+  main.appendChild(sec);
+});
+
+function sorter(host, ui, d) {
+  let i = 0, hit = 0, done = false;
+  const n = el('p', 'count'), card = el('div', 'card'), row = el('div', 'btns'), fb = el('p', 'fb'), nx = el('button', 'btn main'), nr = el('div', 'btns');
+  card.setAttribute('aria-live', 'polite'); fb.setAttribute('aria-live', 'polite'); nr.appendChild(nx); host.style.display = 'grid'; host.style.gap = '.8rem';
+  host.append(n, card, row, fb, nr);
+  const bs = d.cats.map(c => { const b = el('button', 'btn', c[1]); b.dataset.k = c[0]; b.onclick = () => {
+    if (done) return; done = true; const it = d.items[i], ok = it[1] === c[0]; if (ok) hit++;
+    say(fb, ok ? 'right' : 'wrong', ok ? 'Yes.' : 'It is: ' + d.cats.find(x => x[0] === it[1])[1] + '.', it[2]);
+    bs.forEach(x => { x.disabled = true; }); nx.disabled = false; }; row.appendChild(b); return b; });
+  function draw() {
+    fb.className = 'fb'; fb.textContent = '';
+    if (i >= d.items.length) {
+      const prev = S.sort[ui]; if (!prev || hit > prev.hit) { S.sort[ui] = { hit, n: d.items.length }; save(); drawAll(); }
+      n.textContent = 'All sorted'; card.textContent = 'You placed ' + hit + ' of ' + d.items.length + ' correctly.'; bs.forEach(x => { x.disabled = true; }); nx.disabled = false; nx.textContent = 'Sort again'; return;
+    }
+    done = false; n.textContent = (i + 1) + ' of ' + d.items.length; card.textContent = d.items[i][0]; bs.forEach(x => { x.disabled = false; }); nx.disabled = true; nx.textContent = i === d.items.length - 1 ? 'See how you did' : 'Next';
+  }
+  nx.onclick = () => { if (i >= d.items.length) { i = 0; hit = 0; } else i++; draw(); };
+  draw();
+}
+
+function quiz(host, ui, qs) {
+  qs.forEach((q, qi) => {
+    const id = ui + '-' + qi, w = el('div', 'q'), os = el('div', 'opts'), fb = el('p', 'fb'); fb.setAttribute('aria-live', 'polite');
+    w.appendChild(el('p', '', (qi + 1) + '. ' + q[0]));
+    /* options appear in a fixed shuffled order, so the right answer is not always in the same place */
+    const order = q[1].map((o, k) => k); let seed = [...q[0]].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+    for (let k = order.length - 1; k > 0; k--) { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; const j = (seed >>> 8) % (k + 1); [order[k], order[j]] = [order[j], order[k]]; }
+    const bs = [];
+    order.forEach(oi => { const b = el('button', 'opt', q[1][oi]); b.onclick = () => pick(oi); bs[oi] = b; os.appendChild(b); });
+    function pick(oi, quiet) {
+      const ok = oi === q[2];
+      if (!quiet && !S.q[id]) { S.q[id] = { first: ok }; }
+      if (!quiet) { if (ok) S.q[id].done = true; save(); drawAll(); }
+      bs.forEach((b, k) => { b.classList.remove('right', 'wrong'); if (k === oi) b.classList.add(ok ? 'right' : 'wrong'); });
+      say(fb, ok ? 'right' : 'wrong', ok ? 'Right.' : 'Not quite.', ok ? q[3] : ((q[4] && q[4][oi]) ? q[4][oi] + ' ' : '') + 'Try again.');
+    }
+    if (S.q[id] && S.q[id].done) pick(q[2], true);
+    w.append(os, fb); host.appendChild(w);
+  });
+}
+
+/* ---------- section VI: short answers ---------- */
+SA.forEach((s, si) => {
+  const box = el('div', 'sa'), lb = el('label', 'w'), ta = el('textarea'), chk = el('div', 'chk'), go = el('button', 'btn main', 'Check against the review sheet');
+  ta.id = 'sa-' + si; lb.htmlFor = ta.id; lb.appendChild(el('span', '', (si + 1) + '. ' + s[0])); lb.appendChild(ta);
+  ta.value = S.ans[si] || ''; ta.oninput = () => { S.ans[si] = ta.value; save(); drawAll(); };
+  box.appendChild(lb);
+  chk.hidden = true;
+  if (s[2]) chk.appendChild(el('p', 'note', s[2]));
+  chk.appendChild(el('p', 'lab', 'Did your answer…'));
+  S.chk[si] = S.chk[si] || [];
+  const core = s[3] || s[1].map((p, i) => i);
+  const point = pi => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.id = 'sa-' + si + '-' + pi; c.checked = !!S.chk[si][pi];
+    c.onchange = () => { S.chk[si][pi] = c.checked; save(); drawAll(); }; l.append(c, el('span', '', s[1][pi])); chk.appendChild(l); };
+  chk.appendChild(el('p', 'grp', 'The core: enough for a 1–3 sentence answer')); core.forEach(point);
+  const rest = s[1].map((p, i) => i).filter(i => !core.includes(i));
+  if (rest.length) { chk.appendChild(el('p', 'grp', 'For a fuller answer')); rest.forEach(point); }
+  go.onclick = () => { chk.hidden = !chk.hidden; go.textContent = chk.hidden ? 'Check against the review sheet' : 'Hide the checklist'; };
+  if (S.chk[si].some(Boolean)) { chk.hidden = false; go.textContent = 'Hide the checklist'; }
+  const bb = el('div', 'btns'); bb.appendChild(go); box.append(bb, chk); $('sa').appendChild(box);
+});
+
+/* ---------- term drill ---------- */
+let deck = [], di = 0, shown = false;
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function newDeck() { const not = shuffle(TERMS.filter(t => S.known[t.id] !== true)), yes = shuffle(TERMS.filter(t => S.known[t.id] === true)); deck = not.concat(yes); di = 0; shown = false; drawDrill(); }
+function drawDrill() {
+  const c = $('dr-card'), b = $('dr-b'); c.textContent = ''; b.textContent = '';
+  const known = TERMS.filter(t => S.known[t.id] === true).length;
+  $('dr-n').textContent = known + ' of ' + TERMS.length + ' terms known' + (di < deck.length ? ' · card ' + (di + 1) + ' of ' + deck.length : '');
+  if (di >= deck.length) { c.appendChild(el('p', 'tn', known === TERMS.length ? 'Every term marked as known.' : 'End of the deck.')); c.appendChild(el('p', '', 'Shuffle again to go back through the ones still to review.')); const r = el('button', 'btn main', 'Shuffle again'); r.onclick = newDeck; b.appendChild(r); return; }
+  const t = deck[di];
+  c.appendChild(el('p', 'cap', U[t.ui].n + ' · ' + U[t.ui].s));
+  c.appendChild(el('p', 'tn', t.name + (t.note && (t.note === 'Kierkegaard' || t.note === 'Bonhoeffer') ? ' (' + t.note + ')' : '')));
+  if (shown) { const d = el('div', 'td'); d.innerHTML = defHTML(t); c.appendChild(d); }
+  if (!shown) { const s = el('button', 'btn main', 'Show the definition'); s.onclick = () => { shown = true; drawDrill(); }; b.appendChild(s); const sk = el('button', 'btn', 'Skip'); sk.onclick = () => { di++; shown = false; drawDrill(); }; b.appendChild(sk); }
+  else { const k = el('button', 'btn main', 'I knew it'), r = el('button', 'btn', 'Review again');
+    const next = v => { S.known[t.id] = v; save(); paintTerm(t.id); di++; shown = false; drawAll(); drawDrill(); };
+    k.onclick = () => next(true); r.onclick = () => next(false); b.append(k, r); }
+  const sh = el('button', 'btn', 'Shuffle'); sh.onclick = newDeck; b.appendChild(sh);
+}
+
+/* ---------- progress, board, nav ---------- */
+function stats(ui) {
+  if (ui === 5) { const w = SA.filter((s, i) => (S.ans[i] || '').trim()).length, p = SA.reduce((n, s, i) => n + (S.chk[i] || []).filter(Boolean).length, 0), P = SA.reduce((n, s) => n + s[1].length, 0); return { w, p, P, frac: (w / SA.length + p / P) / 2 }; }
+  const ts = termsOf(ui), k = ts.filter(t => S.known[t.id] === true).length, qs = U[ui].qs, qd = qs.filter((q, i) => S.q[ui + '-' + i] && S.q[ui + '-' + i].done).length, qf = qs.filter((q, i) => S.q[ui + '-' + i] && S.q[ui + '-' + i].first).length, so = S.sort[ui];
+  return { k, K: ts.length, qd, qf, Q: qs.length, so, frac: (k / ts.length) * .5 + (qd / qs.length) * .35 + (so ? .15 : 0) };
+}
+const C2 = U.map(u => u.c2).concat('#F0A58C');
+function drawAll() {
+  const bd = $('board'); bd.textContent = '';
+  U.concat([{ n: 'VI', s: 'Short answers' }]).forEach((u, ui) => {
+    const s = stats(ui), a = el('a', 'tile'); a.href = '#s' + (ui + 1); a.style.setProperty('--c', 'var(--' + ['terra', 'wine', 'teal', 'ochre', 'slate', 'terra'][ui] + ')'); a.style.setProperty('--c2', C2[ui]);
+    a.appendChild(el('span', 'num', u.n)); a.appendChild(el('span', 'nm', u.s));
+    const m = el('span', 'meter'), i = el('i'); i.style.width = Math.round(s.frac * 100) + '%'; m.appendChild(i); a.appendChild(m);
+    a.appendChild(el('span', 'st', ui === 5 ? s.w + ' of 4 written · ' + s.p + ' of ' + s.P + ' points' : s.k + ' of ' + s.K + ' terms known · ' + s.qd + ' of ' + s.Q + ' checks' + (s.so ? ' · sorted' : '')));
+    a.setAttribute('aria-label', 'Section ' + u.n + ', ' + u.s + ': ' + a.lastChild.textContent);
+    bd.appendChild(a);
+  });
+  const lines = [];
+  const known = TERMS.filter(t => S.known[t.id] === true).length, again = TERMS.filter(t => S.known[t.id] === false);
+  const qd = Object.keys(S.q).filter(k => S.q[k].done).length, qf = Object.keys(S.q).filter(k => S.q[k].first).length, QN = U.reduce((n, u) => n + u.qs.length, 0);
+  lines.push(known + ' of ' + TERMS.length + ' terms marked as known.');
+  lines.push(qd + ' of ' + QN + ' quick checks answered, ' + qf + ' right on the first try.');
+  lines.push(Object.keys(S.sort).length + ' of 5 sorting activities finished.');
+  lines.push(SA.filter((s, i) => (S.ans[i] || '').trim()).length + ' of 4 short answers written.');
+  const pg = $('prog'); pg.textContent = ''; lines.forEach(l => pg.appendChild(el('p', '', l)));
+  if (again.length) pg.appendChild(el('p', 'done', 'Still to review: ' + again.map(t => t.name).join('; ') + '.'));
+}
+const bar = $('bar');
+U.concat([{ n: 'VI', s: 'Short answers' }, { n: '✓', s: 'Term drill' }]).forEach((u, i) => { const li = el('li'), a = el('a'); a.href = '#s' + (i + 1); a.appendChild(el('b', '', u.n)); a.appendChild(el('span', '', u.s)); li.appendChild(a); bar.appendChild(li); });
+const secs = [...document.querySelectorAll('.unit')];
+const spy = () => { let cur = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 140) cur = i; }); bar.querySelectorAll('a').forEach((a, i) => a.classList.toggle('now', i === cur && scrollY > 200)); };
+addEventListener('scroll', spy, { passive: true });
+
+/* ---------- copy and reset ---------- */
+function report() {
+  const L = ['Exam 3 Review Guide: my work', ''];
+  U.forEach((u, ui) => { const s = stats(ui); L.push(u.n + '. ' + u.t + ': ' + s.k + '/' + s.K + ' terms known; quick check ' + s.qf + '/' + s.Q + ' right first try' + (s.so ? '; sorting ' + s.so.hit + '/' + s.so.n : '')); });
+  const again = TERMS.filter(t => S.known[t.id] !== true); if (again.length) { L.push('', 'Terms still to review: ' + again.map(t => t.name).join('; ')); }
+  L.push('', 'Short answers');
+  SA.forEach((s, i) => { L.push('', (i + 1) + '. ' + s[0], (S.ans[i] || '').trim() || '(not written)'); const c = (S.chk[i] || []).filter(Boolean).length; L.push('Checklist: ' + c + ' of ' + s[1].length + ' points'); });
+  return L.join('\n');
+}
+$('copy').onclick = () => {
+  const t = report(), box = $('copybox');
+  const fall = () => { box.hidden = false; box.value = t; box.focus(); box.select(); say($('copyfb'), '', 'Select and copy the text below.', ''); };
+  try { navigator.clipboard.writeText(t).then(() => { box.hidden = true; say($('copyfb'), 'right', 'Copied.', 'Paste it into a document or an email to yourself.'); }, fall); } catch (e) { fall(); }
+};
+let armed = 0;
+$('reset').onclick = () => {
+  if (Date.now() - armed > 4000) { armed = Date.now(); $('reset').textContent = 'Click again to clear everything'; setTimeout(() => { $('reset').textContent = 'Clear my work'; }, 4000); return; }
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  location.reload();
+};
+
+drawAll(); newDeck(); spy();
+window.__guide = { U, TERMS, SA, S };
+}
+</script>
+</body>
+</html>
